@@ -1,0 +1,103 @@
+Proposta de Controle do Desmanche: Físico e Sistêmico
+Autor: Otavio. Documento de apoio com análise crítica, pontos de falha e orçamento estimado.
+1. Objetivo
+Criar um controle rastreável do desmanche, o local onde ficam as peças segregadas que aguardam perfuração e retrabalho. A proposta é dividida em duas frentes: controle físico (organização, demarcação e acesso) e controle sistêmico (identificação, registro e bloqueio por capacidade). O foco deste documento é antecipar onde o controle pode falhar e como evitar essas falhas.
+2. Lógica proposta
+2.1 Controle físico
+• Reorganizar o desmanche com 5S.
+• Demarcar áreas separadas para: peças aguardando perfuração, peças em retrabalho e posto de trabalho da perfuração.
+• Criar uma área externa demarcada e cercada para quando o desmanche interno estiver lotado.
+• Acesso à área externa somente para colaboradores designados, liberado por crachá, por exemplo o responsável pela perfuração.
+2.2 Controle sistêmico
+• Quando o lote é refugado na planta, ele vai para áreas específicas, cada uma com QR Code de identificação.
+• O colaborador escaneia o QR Code com uma coletora e informa poucos dados: PR, quantidade e part number.
+• Com o lote identificado na arara, ele é levado ao desmanche. A coletora gera um código de acesso para a entrada do lote.
+• O sistema contabiliza as araras com amortecedores dentro do desmanche. Se a quantidade passar do esperado, bloqueia a entrada e autoriza o lote somente na área extra externa.
+• Quando a área de perfuração é liberada, o responsável retira o lote da área externa e leva ao desmanche para perfuração.
+• Antes de perfurar, o colaborador lê a etiqueta da arara e atualiza o status para perfurado.
+• Toda movimentação é registrada em sistema na nuvem, permitindo reconstruir o percurso completo de cada lote.
+• Lotes que aguardam avaliação ficam na área externa, com revisões periódicas para verificar se algum já pode ser perfurado. Isso abre espaço para auditorias.
+3. O que está forte na proposta
+• O sistema decide a entrada com base em capacidade, e não depende de julgamento individual.
+• A área externa cercada e com acesso por crachá resolve a principal fragilidade de peças fora do prédio.
+• O percurso do lote fica registrado do refugo à perfuração.
+• Existe previsão de auditoria desde o desenho.
+4. Pontos de atenção e possíveis falhas
+Cada ponto abaixo traz o risco e a medida sugerida para evitá-lo.
+4.1 Erro de digitação na coletora
+Risco: PR, quantidade e part number digitados à mão geram erro, e um dado errado destrói a confiança no sistema. Medida: validar o part number contra uma base cadastrada e recusar códigos inexistentes. Sempre que possível, puxar PR e part number de outro sistema em vez de digitar. Definir uma tolerância e uma conferência para a quantidade.
+4.2 Queda de rede ou do sistema
+Risco: se a entrada depende de um código gerado pela coletora e a internet cair, a operação para. Medida: coletora com modo offline que sincroniza depois, mais um procedimento de contingência escrito, com planilha ou formulário e registro posterior obrigatório. Definir quem pode autorizar a entrada manual.
+4.3 Peça retirada sem bipar
+Risco: o saldo do sistema deixa de bater com o físico, e nada impede alguém de tirar peça da arara sem registrar. Medida: inventário cíclico comparando contagem física com saldo do sistema, com meta de acurácia. Restringir a alteração manual de status a poucas pessoas, sempre com justificativa registrada.
+4.4 Limite medido só em quantidade de araras
+Risco: lotes têm tamanhos diferentes. Dez araras pequenas não ocupam o mesmo espaço que dez cheias. Medida: definir capacidade por posição demarcada, com limite máximo e também mínimo de reposição, ou medir por peças e não só por araras.
+4.5 Lotes parados em avaliação
+Risco: a área externa vira depósito de lote esquecido, sem dono e sem prazo. Medida: prazo máximo de permanência por lote, responsável nominal pela decisão e alerta automático de envelhecimento. Incluir esse indicador na reunião de acompanhamento.
+4.6 Quem mexeu em qual lote
+Risco: o crachá libera a porta, mas não necessariamente fica ligado à movimentação. Medida: cruzar o registro de acesso do crachá com o registro de movimentação do lote, para ter rastreabilidade por pessoa. Revisar a lista de autorizados periodicamente e manter essa lista nominal.
+4.7 Área externa
+Risco: exposição ao tempo, extravio e dúvida se o lote que saiu é o mesmo que entrou. Medida: cobertura, iluminação, câmera apontada para a área e registro de entrada e saída. A etiqueta do lote precisa resistir a chuva e sol, por isso usar etiqueta sintética ou plastificada.
+4.8 Identificação física da peça
+Risco: a demarcação diz onde o lote está, mas não o que ele é nem em que etapa está. Medida: etiqueta padrão na arara com QR Code, e cor por status, por exemplo uma cor para aguardando, outra para em retrabalho e outra para perfurado.
+4.9 Adesão das pessoas
+Risco: o melhor sistema falha se o processo for percebido como burocracia. Medida: treinamento curto, procedimento de uma página, coletora rápida de usar e um responsável pelo processo. Começar por um piloto antes de ampliar.
+4.10 Dúvidas que a empresa provavelmente fará
+• Quem é o dono do processo e quem responde por divergências?
+• O que acontece com peça perfurada, o fluxo termina onde?
+• Como o sistema se integra ao que já existe na empresa, como ERP ou sistema de qualidade?
+• Quais indicadores serão acompanhados?
+• Qual o retorno esperado do investimento?
+5. Indicadores sugeridos
+• Acurácia de inventário: físico versus sistema.
+• Tempo médio de permanência do lote no desmanche e na área externa.
+• Quantidade de lotes acima do prazo.
+• Quantidade de entradas bloqueadas por capacidade.
+• Quantidade de alterações manuais de status.
+• Taxa de rejeição de part number inválido na bipagem.
+6. Orçamento estimado
+Aviso importante: os valores abaixo são estimativas de ordem de grandeza, baseadas em preços de referência encontrados em lojas e sites do Brasil. Servem para dar uma ideia ao leitor da proposta. Antes de levar como valor final, é necessário pedir orçamento formal a fornecedores. Itens sem referência de preço pesquisada estão marcados como estimativa própria.
+6.1 Cercamento da área externa (1 m por 7 m)
+Referências pesquisadas: alambrado galvanizado simples instalado fica de R$ 120 a R$ 180 por metro linear, e outra referência apontou cerca de R$ 175 por metro com mão de obra. Por metro quadrado instalado, as faixas encontradas vão de R$ 30 a R$ 100.
+Para uma área de 1 m por 7 m, o perímetro é de 16 metros. Sendo cercamento completo com altura de 2 metros, o cálculo fica entre cerca de R$ 1.900 e R$ 2.900 só de alambrado, usando a faixa de R$ 120 a R$ 180 por metro linear. Mais um portão com fechadura eletromagnética. Se parte do perímetro usar parede existente, o valor cai.
+Observação: 1 metro de largura é bem estreito. Confirmar se a arara passa e se há espaço para manobrar e abrir o portão.
+6.2 Controle de acesso por crachá
+Referências: soluções para indústrias e galpões a partir de cerca de R$ 10.000 quando incluem catraca e controle veicular, o que é mais do que você precisa. Catracas com leitor RFID aparecem de cerca de R$ 5.500 a R$ 6.500. Para um portão simples, o necessário é um leitor RFID, controladora, fechadura eletromagnética e fonte. Estimativa própria: de R$ 1.500 a R$ 4.000 instalado, dependendo do modelo e de integrar ou não ao cadastro de crachás da empresa.
+6.3 Coletoras de dados
+Referências pesquisadas: coletor Android com leitor 2D e QR Code aparece a partir de cerca de R$ 2.000, outros modelos a cerca de R$ 2.600, e um Zebra TC22 a cerca de R$ 4.000.
+Para o projeto, sugere-se de 2 a 3 coletoras, mais uma reserva. Faixa estimada: de R$ 6.000 a R$ 12.000 para 3 aparelhos, conforme a marca. Modelos industriais de marca conhecida custam mais, mas aguentam queda e uso pesado, e isso importa em ambiente de fábrica.
+6.4 Sistema embarcado, software e nuvem
+Este é o item mais difícil de estimar, porque depende de construir do zero ou adaptar algo existente. Não foi feita pesquisa de preço específica, então os valores abaixo são estimativa própria.
+• Desenvolvimento do aplicativo da coletora e do painel em nuvem, com cadastro de áreas, regras de capacidade, geração de código de acesso e histórico: de R$ 25.000 a R$ 80.000 se desenvolvido por terceiros.
+• Alternativa mais barata: adaptar uma plataforma pronta de controle de estoque ou WMS, ou usar a equipe de TI da própria empresa, o que reduz o custo direto.
+• Nuvem e licenças: algumas centenas de reais por mês, dependendo do volume.
+• Integração com sistemas da empresa: valor à parte, definido por TI.
+Recomendação: pedir ao time de TI da empresa uma opinião antes, pois pode existir plataforma já licenciada que resolva boa parte.
+6.5 Demarcação, 5S, etiquetas e sinalização
+Estimativa própria, sem pesquisa específica.
+• Fita e tinta de demarcação de piso, placas e identificação das áreas: de R$ 800 a R$ 2.500.
+• Etiquetas sintéticas com QR Code, impressora de etiquetas térmica e insumos: de R$ 1.500 a R$ 4.000.
+• Placas de QR Code das áreas de refugo: custo baixo, de algumas centenas de reais.
+• Suportes e organização, como prateleiras ou marcação das posições de arara: depende do layout.
+6.6 Câmera e cobertura da área externa
+Estimativa própria. Uma câmera com gravação e iluminação: de R$ 800 a R$ 2.500. Cobertura metálica para proteger a área externa: as referências encontradas vão de R$ 120 a R$ 480 por metro quadrado, o que para 7 metros quadrados daria algo entre R$ 840 e R$ 3.400, só como ordem de grandeza.
+6.7 Resumo estimado
+• Cercamento 1 m por 7 m: de R$ 1.900 a R$ 2.900.
+• Controle de acesso por crachá: de R$ 1.500 a R$ 4.000.
+• Coletoras de dados: de R$ 6.000 a R$ 12.000.
+• Software, app e nuvem: de R$ 25.000 a R$ 80.000, com possibilidade de reduzir bastante usando solução existente.
+• Demarcação, 5S e etiquetas: de R$ 2.300 a R$ 6.500.
+• Câmera e cobertura: de R$ 1.600 a R$ 5.900.
+Total estimado: de cerca de R$ 38.000 a R$ 111.000, com o software respondendo pela maior parte. Sem o desenvolvimento do software, a parte física e de equipamentos fica em torno de R$ 13.000 a R$ 31.000.
+Sugestão de apresentação: levar duas opções, uma enxuta usando recursos internos, e outra completa com desenvolvimento por terceiros.
+7. Sugestão de implantação em fases
+1.  Fase 1: 5S, demarcação, etiquetas e cercamento. Retorno rápido e baixo custo.
+2.  Fase 2: piloto do sistema com uma ou duas coletoras e regras de capacidade.
+3.  Fase 3: controle de acesso por crachá integrado, câmera e indicadores.
+4.  Fase 4: auditorias periódicas, inventário cíclico e ajuste das regras com os dados reais.
+8. Próximos passos
+• Medir o espaço real do desmanche e da área externa, e contar a quantidade média de araras.
+• Levantar o volume diário de lotes para dimensionar capacidade máxima e mínima.
+• Conversar com TI sobre integração e plataformas existentes.
+• Pedir ao menos três orçamentos formais para cercamento, controle de acesso e coletoras.
+• Definir o dono do processo e os indicadores.
