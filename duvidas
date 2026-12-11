@@ -1,0 +1,75 @@
+Respostas às dúvidas da empresa: Controle do Desmanche
+Documento complementar à proposta de controle físico e sistêmico do desmanche. Seu objetivo é antecipar as perguntas que a empresa fará e propor respostas claras. O foco central do projeto é garantir que as peças sejam furadas corretamente e que peças que devem aguardar avaliação nunca sejam furadas indevidamente.
+Observação: o que está escrito aqui são propostas para discussão. Nomes de cargos, sistemas e valores precisam ser confirmados com as áreas da empresa.
+1. Quem é o dono do processo?
+Proposta: definir um único responsável nominal pelo processo do desmanche, que responde pelas regras, pelos indicadores e pelas divergências. Esse papel normalmente cabe ao responsável pela área de qualidade ou pela logística interna, a ser decidido pela gestão.
+Para não ficar tudo concentrado em uma pessoa, sugere-se separar papéis:
+• Dono do processo: define regras, capacidade máxima e mínima, prazos e indicadores. Responde pelos resultados.
+• Responsável operacional por turno: garante que a operação siga o procedimento e autoriza exceções registradas.
+• Responsável pela decisão técnica: define se um lote em avaliação pode ser furado, é liberado para retrabalho ou é descartado. Deve ser a qualidade ou engenharia, e nunca o próprio operador da perfuração.
+• Administrador do sistema: cadastra usuários, crachás e áreas, e mantém as regras. Normalmente a TI ou o próprio dono do processo.
+Regra importante: quem executa a perfuração não decide sobre a liberação de peça em avaliação. A separação de funções reduz o risco de erro e de contestação.
+2. Quem responde por divergências?
+Divergência é qualquer diferença entre o que o sistema mostra e o que existe fisicamente, ou entre o que foi liberado e o que foi feito. Proposta de tratamento:
+• Divergência de saldo, por exemplo lote com quantidade diferente do registrado: o responsável operacional do turno investiga, e o dono do processo aprova o ajuste.
+• Peça furada sem liberação, ou furada estando com status de aguardando avaliação: tratada como ocorrência de qualidade, com bloqueio do lote, abertura de registro e análise de causa.
+• Alteração manual de status: só por usuários autorizados, com justificativa obrigatória. Todas ficam em relatório revisado pelo dono do processo.
+• Prazo: definir um prazo curto para tratar cada divergência, por exemplo até o fim do turno ou do dia seguinte, e acompanhar quantas ficam abertas.
+O histórico do sistema, com crachá, horário e status de cada movimentação, permite saber quem mexeu no lote e quando. Isso serve para corrigir o processo, e não apenas para apontar culpados.
+3. O que acontece com a peça furada e onde o fluxo termina?
+Proposta de fluxo completo, que precisa ser validado com a qualidade:
+1.  Refugo na planta: o lote é identificado com QR Code, PR, quantidade e part number.
+2.  Entrada no desmanche, ou na área externa se não houver capacidade.
+3.  Triagem: o lote é classificado como pronto para perfuração, aguardando avaliação ou em retrabalho.
+4.  Perfuração: somente lotes com status liberado. O colaborador lê a etiqueta antes de furar e o sistema confere o status. Se o status for aguardando avaliação, o sistema alerta e bloqueia o registro.
+5.  Peça furada: o status muda para perfurado, com data, hora e responsável.
+6.  Destino final: a peça perfurada segue para o descarte ou sucata conforme o procedimento da empresa, com registro de saída e, se necessário, da destinação (por exemplo, sucateiro ou coleta autorizada).
+7.  Encerramento: o lote só é encerrado no sistema quando a saída física é confirmada. Enquanto isso, ele aparece como pendente.
+Ponto a definir com a empresa: qual é a destinação final exata da peça perfurada e quem assina a saída. O fim do fluxo precisa estar escrito, porque lote perfurado que fica parado é uma lacuna de controle.
+4. Como o sistema se integra ao ERP e ao sistema de qualidade?
+Não é possível afirmar a forma de integração sem conhecer os sistemas da empresa. O que se propõe é um caminho em etapas, para não travar o projeto:
+• Etapa 1, sem integração: o sistema do desmanche funciona sozinho, com cadastro próprio de part numbers. Permite começar rápido e provar o conceito.
+• Etapa 2, importação de dados: carga periódica do cadastro de part numbers e PRs a partir do ERP, para reduzir digitação e validar códigos.
+• Etapa 3, integração em duas vias: o ERP recebe baixas e movimentações, e o sistema de qualidade envia a decisão sobre lotes em avaliação, liberando ou bloqueando a perfuração automaticamente.
+Perguntas a levar para a TI e a qualidade:
+• Qual ERP e qual sistema de qualidade são usados, e eles têm interface ou API disponível?
+• Existe plataforma já licenciada que possa hospedar esse controle?
+• Onde ficam os dados, e a nuvem é permitida pela política de segurança da empresa?
+• Quem mantém a integração depois de pronta?
+O ponto mais valioso da integração é a decisão da qualidade chegar ao sistema do desmanche, porque é isso que impede a perfuração indevida de peça em avaliação.
+5. Quais indicadores acompanhar?
+Indicadores ligados diretamente ao objetivo do projeto:
+• Perfurações indevidas: quantidade de peças furadas que estavam em avaliação ou sem liberação. A meta é zero.
+• Tentativas bloqueadas: quantas vezes o sistema impediu a perfuração de lote não liberado. Mostra que o controle está funcionando.
+• Acurácia de inventário: contagem física versus saldo do sistema, em percentual.
+• Tempo de permanência: tempo médio e máximo do lote no desmanche e na área externa, e quantidade de lotes acima do prazo.
+• Tempo de decisão: quanto tempo um lote em avaliação leva até ser liberado ou descartado.
+• Alterações manuais de status: quantidade e motivo, para detectar abuso ou falha de processo.
+• Divergências abertas e tempo médio para fechá-las.
+• Entradas bloqueadas por capacidade: indica se o limite está bem dimensionado.
+• Erros de bipagem: part numbers recusados e correções de digitação.
+Sugestão de rotina: painel simples com os principais indicadores e uma reunião curta, semanal no início, com o dono do processo e a qualidade.
+6. Qual o retorno do investimento?
+O principal benefício é evitar perda e risco, e não gerar receita. Por isso o retorno deve ser apresentado como custo evitado. Os valores abaixo precisam ser preenchidos com dados reais da empresa, e este documento não tem esses números.
+O que levantar:
+• Quantas peças já foram furadas indevidamente ou geraram divergência no último ano, e o custo unitário de cada uma.
+• Custo de uma peça em avaliação que foi perdida: material, retrabalho, nova produção e eventual impacto no cliente.
+• Horas gastas hoje procurando lote, contando estoque ou investigando divergência.
+• Custo de uma não conformidade ou reclamação, caso peça indevida chegue a ser usada ou perdida sem rastreio.
+• Custo do espaço ocupado e do lote parado sem decisão.
+Fórmula simples para a apresentação: retorno anual estimado é igual à soma do custo evitado de perfurações indevidas, mais as horas economizadas valoradas, mais outras perdas evitadas. Compare com o investimento total e calcule o tempo de retorno, ou seja, em quantos meses o investimento se paga.
+Exemplo ilustrativo, só para mostrar a conta e com números inventados: se um lote perdido custa R$ 5.000 e ocorrem 6 por ano, são R$ 30.000 evitáveis. Somando horas economizadas, o retorno pode justificar a fase de implantação enxuta. Substitua por números reais antes de apresentar.
+Sugestão: se não houver histórico confiável, usar a primeira fase, de organização física e piloto, para medir a linha de base. Os dados do próprio piloto servirão de argumento para a fase seguinte.
+7. Resumo para a apresentação
+• O projeto garante que somente peças liberadas sejam furadas, e que peça em avaliação fique bloqueada até a decisão da qualidade.
+• Há dono do processo, responsáveis por papel e regra de divergência definida.
+• O fluxo tem começo, meio e fim registrados, até a saída final da peça perfurada.
+• A integração com ERP e qualidade é feita em etapas, sem travar o início.
+• Os indicadores medem exatamente o risco que o projeto quer eliminar.
+• O retorno é calculado com custo evitado, e a fase inicial gera os dados para provar.
+8. Pendências para confirmar antes de apresentar
+• Quem será o dono do processo e quem decide sobre lotes em avaliação.
+• Destinação final da peça perfurada e quem assina a saída.
+• Sistemas existentes na empresa e disponibilidade de integração.
+• Histórico de perdas e divergências para calcular o retorno.
+• Prazos máximos de permanência e de tratamento de divergência.
